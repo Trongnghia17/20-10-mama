@@ -2,14 +2,19 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<meta name="mobile-web-app-capable" content="yes">
 <title>Chúc mừng 20/10 Mẹ yêu!</title>
 <style>
   body {
     margin: 0;
     overflow: hidden;
-    background: linear-gradient(135deg, #ffb6c1, #ffe4e1, #fff0f5, #ff69b4);
-    background-size: 400% 400%;
+    background: 
+      linear-gradient(135deg, rgba(255, 182, 193, 0.8), rgba(255, 228, 225, 0.7), rgba(255, 240, 245, 0.6), rgba(255, 105, 180, 0.8)),
+      url('image/love.png');
+    background-size: 400% 400%, cover;
+    background-position: center, center;
+    background-repeat: no-repeat, no-repeat;
     animation: gradientMove 15s ease infinite;
     height: 100vh;
     font-family: 'Segoe UI', cursive;
@@ -21,20 +26,119 @@
     100% {background-position: 0% 50%;}
   }
 
-  .message {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    text-align: center;
-    color: white;
-    text-shadow: 0 0 10px #ff69b4, 0 0 20px #ff1493;
+ 
+  .message h1 {
+    font-size: 4em;
+    margin-bottom: 15px;
+    animation: glow 3s infinite alternate;
   }
 
-  .message h1 {
-    font-size: 3em;
-    margin-bottom: 10px;
-    animation: glow 3s infinite alternate;
+  .typing {
+    font-size: 2em;
+    border-right: 3px solid white;
+    white-space: nowrap;
+    overflow: hidden;
+    width: 0;
+    animation: typing 6s steps(40) 1s forwards, blink 0.7s infinite;
+    max-width: 90vw;
+  }
+
+  /* Responsive cho tablet */
+  @media (max-width: 1024px) {
+    .message h1 {
+      font-size: 3.5em;
+      margin-bottom: 12px;
+    }
+    
+    .typing {
+      font-size: 1.8em;
+    }
+  }
+
+  /* Responsive cho điện thoại */
+  @media (max-width: 768px) {
+    .message h1 {
+      font-size: 2.5em;
+      margin-bottom: 15px;
+    }
+    
+    .typing {
+      font-size: 1.2em;
+      line-height: 1.6;
+      white-space: normal;
+      word-wrap: break-word;
+      text-align: center;
+      padding: 0 10px;
+    }
+    
+    .message {
+      padding: 20px;
+      width: 90%;
+      max-width: 500px;
+      box-sizing: border-box;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+  }
+
+  @media (max-width: 480px) {
+    .message h1 {
+      font-size: 1.8em;
+      margin-bottom: 20px;
+    }
+    
+    .typing {
+      font-size: 18px;
+      line-height: 1.8;
+      white-space: normal;
+      word-wrap: break-word;
+      text-align: center;
+      padding: 0 15px;
+      border-right: none;
+      animation: none;
+      width: auto;
+      max-width: 100%;
+    }
+    
+    .message {
+      padding: 20px 15px;
+      width: 90%;
+      max-width: 350px;
+      box-sizing: border-box;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+    
+    .music-btn {
+      top: 10px;
+      right: 10px;
+      padding: 8px 15px;
+      font-size: 0.9em;
+    }
+    
+    .sound-wave {
+      top: 15px;
+      right: 50px;
+      gap: 1px;
+    }
+    
+    .wave-bar {
+      width: 2px;
+    }
+  }
+
+  @media (max-width: 360px) {
+    .typing {
+      font-size: 0.9em;
+      line-height: 2;
+      padding: 0 10px;
+    }
+    
+    .message {
+      padding: 15px 10px;
+      width: 95%;
+      max-width: 320px;
+    }
   }
 
   @keyframes glow {
@@ -42,14 +146,7 @@
     to {text-shadow: 0 0 20px #fff, 0 0 35px #ff1493;}
   }
 
-  .typing {
-    font-size: 1.5em;
-    border-right: 3px solid white;
-    white-space: nowrap;
-    overflow: hidden;
-    width: 0;
-    animation: typing 6s steps(40) 1s forwards, blink 0.7s infinite;
-  }
+
 
   @keyframes typing {
     from {width: 0;}
@@ -101,68 +198,565 @@
   .music-btn:hover {
     transform: scale(1.1);
   }
+
+  /* Thêm hiệu ứng trái tim bay */
+  .heart {
+    position: absolute;
+    font-size: 20px;
+    color: #ff69b4;
+    animation: heartFloat linear forwards;
+    pointer-events: none;
+  }
+
+  @keyframes heartFloat {
+    0% {
+      transform: translateY(100vh) rotate(0deg) scale(0);
+      opacity: 0;
+    }
+    10% {
+      opacity: 1;
+      transform: translateY(90vh) rotate(0deg) scale(1);
+    }
+    90% {
+      opacity: 1;
+    }
+    100% {
+      transform: translateY(-10vh) rotate(360deg) scale(0);
+      opacity: 0;
+    }
+  }
+
+  /* Hiệu ứng lấp lánh */
+  .sparkle {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: white;
+    border-radius: 50%;
+    animation: sparkleAnim 2s linear forwards;
+    pointer-events: none;
+  }
+
+  @keyframes sparkleAnim {
+    0% {
+      transform: scale(0) rotate(0deg);
+      opacity: 1;
+    }
+    50% {
+      transform: scale(1) rotate(180deg);
+      opacity: 1;
+    }
+    100% {
+      transform: scale(0) rotate(360deg);
+      opacity: 0;
+    }
+  }
+
+  /* Hiệu ứng sóng âm thanh */
+  .sound-wave {
+    position: absolute;
+    top: 20px;
+    right: 60px;
+    display: flex;
+    align-items: center;
+    gap: 2px;
+  }
+
+  .wave-bar {
+    width: 3px;
+    background: white;
+    border-radius: 2px;
+    animation: waveAnimation 1s ease-in-out infinite;
+  }
+
+  .wave-bar:nth-child(1) { height: 10px; animation-delay: 0s; }
+  .wave-bar:nth-child(2) { height: 15px; animation-delay: 0.1s; }
+  .wave-bar:nth-child(3) { height: 20px; animation-delay: 0.2s; }
+  .wave-bar:nth-child(4) { height: 15px; animation-delay: 0.3s; }
+  .wave-bar:nth-child(5) { height: 10px; animation-delay: 0.4s; }
+
+  @keyframes waveAnimation {
+    0%, 100% { transform: scaleY(0.5); opacity: 0.5; }
+    50% { transform: scaleY(1); opacity: 1; }
+  }
+
+  /* Hiệu ứng nền lấp lánh */
+  .background-sparkles {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .message {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    color: white;
+    text-shadow: 0 0 10px #ff69b4, 0 0 20px #ff1493;
+    z-index: 10;
+  }
+
+  /* Màn hình mở đầu */
+  .intro-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+      radial-gradient(circle at center, rgba(255, 105, 180, 0.9), rgba(255, 182, 193, 0.8), rgba(255, 20, 147, 0.9)),
+      url('image/love.png');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    animation: introGlow 3s ease-in-out infinite alternate;
+  }
+
+  .intro-screen.hidden {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 1s ease-out;
+  }
+
+  @keyframes introGlow {
+    from {
+      background: radial-gradient(circle at center, rgba(255, 105, 180, 0.8), rgba(255, 182, 193, 0.7), rgba(255, 20, 147, 0.8));
+    }
+    to {
+      background: radial-gradient(circle at center, rgba(255, 105, 180, 1), rgba(255, 182, 193, 0.9), rgba(255, 20, 147, 1));
+    }
+  }
+
+  .intro-title {
+    font-size: 3.5em;
+    color: white;
+    text-shadow: 0 0 20px #ff69b4, 0 0 40px #ff1493;
+    margin-bottom: 30px;
+    animation: titlePulse 2s ease-in-out infinite;
+    text-align: center;
+  }
+
+  @keyframes titlePulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+  }
+
+  .start-button {
+    background: linear-gradient(135deg, #ff69b4, #ff1493, #ff69b4);
+    background-size: 200% 200%;
+    color: white;
+    border: none;
+    border-radius: 50px;
+    padding: 20px 40px;
+    font-size: 1.8em;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 
+      0 0 30px rgba(255, 105, 180, 0.8),
+      0 0 60px rgba(255, 20, 147, 0.6),
+      inset 0 0 20px rgba(255, 255, 255, 0.2);
+    transition: all 0.3s ease;
+    animation: buttonGlow 2s ease-in-out infinite alternate;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .start-button:hover {
+    transform: scale(1.1);
+    box-shadow: 
+      0 0 40px rgba(255, 105, 180, 1),
+      0 0 80px rgba(255, 20, 147, 0.8),
+      inset 0 0 30px rgba(255, 255, 255, 0.3);
+  }
+
+  .start-button:active {
+    transform: scale(0.95);
+  }
+
+  @keyframes buttonGlow {
+    from {
+      background-position: 0% 50%;
+      box-shadow: 
+        0 0 30px rgba(255, 105, 180, 0.8),
+        0 0 60px rgba(255, 20, 147, 0.6);
+    }
+    to {
+      background-position: 100% 50%;
+      box-shadow: 
+        0 0 40px rgba(255, 105, 180, 1),
+        0 0 80px rgba(255, 20, 147, 0.8);
+    }
+  }
+
+  .start-button::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transform: rotate(45deg);
+    transition: all 0.5s;
+    opacity: 0;
+  }
+
+  .start-button:hover::before {
+    animation: shimmer 1s ease-in-out;
+  }
+
+  @keyframes shimmer {
+    0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); opacity: 0; }
+    50% { opacity: 1; }
+    100% { transform: translateX(100%) translateY(100%) rotate(45deg); opacity: 0; }
+  }
+
+  .intro-subtitle {
+    font-size: 1.3em;
+    color: rgba(255, 255, 255, 0.9);
+    text-shadow: 0 0 10px rgba(255, 105, 180, 0.8);
+    margin-bottom: 40px;
+    text-align: center;
+    animation: subtitleFade 3s ease-in-out infinite;
+  }
+
+  @keyframes subtitleFade {
+    0%, 100% { opacity: 0.7; }
+    50% { opacity: 1; }
+  }
+
+  /* Responsive cho màn hình mở đầu */
+  @media (max-width: 768px) {
+    .intro-title {
+      font-size: 2.5em;
+      margin-bottom: 20px;
+    }
+    
+    .start-button {
+      padding: 15px 30px;
+      font-size: 1.5em;
+    }
+    
+    .intro-subtitle {
+      font-size: 1.1em;
+      margin-bottom: 30px;
+      padding: 0 20px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .intro-title {
+      font-size: 2em;
+      margin-bottom: 15px;
+    }
+    
+    .start-button {
+      padding: 12px 25px;
+      font-size: 1.3em;
+    }
+    
+    .intro-subtitle {
+      font-size: 1em;
+      margin-bottom: 25px;
+      padding: 0 15px;
+    }
+  }
 </style>
 </head>
 <body>
 
-<div class="message">
-  <h1>💖 Chúc mừng Ngày 20/10 💖</h1>
+<!-- Màn hình mở đầu -->
+<div class="intro-screen" id="introScreen">
+  <div class="intro-title">💖 Ngày 20/10 💖</div>
+  <div class="intro-subtitle">Dành tặng người mẹ yêu thương nhất</div>
+  <button class="start-button" onclick="startExperience()">
+    💖 Bắt đầu lời chúc
+  </button>
+</div>
+
+<!-- Nội dung chính -->
+<div class="message" style="display: none;" id="mainContent">
   <div class="typing" id="typingText"></div>
 </div>
 
+<div class="background-sparkles" id="backgroundSparkles"></div>
+
 <button class="music-btn" onclick="toggleMusic()">🎵 Bật/Tắt Nhạc</button>
-<audio id="bgMusic" loop>
-  <source src="https://cdn.pixabay.com/download/audio/2022/02/15/audio_d2bfbef4b6.mp3?filename=beautiful-day-14129.mp3" type="audio/mp3">
+<div class="sound-wave" id="soundWave" style="display: none;">
+  <div class="wave-bar"></div>
+  <div class="wave-bar"></div>
+  <div class="wave-bar"></div>
+  <div class="wave-bar"></div>
+  <div class="wave-bar"></div>
+</div>
+
+<audio id="bgMusic" loop preload="auto" muted>
+  <source src="sound/Mẹ Ơi.mp3" type="audio/mp3">
 </audio>
 
 <script>
-  // Hiệu ứng gõ chữ
-  const text = "Mẹ ơi, con chúc mẹ luôn xinh đẹp, mạnh khỏe và hạnh phúc! 💐";
-  let index = 0;
+  // Biến trạng thái
+  let experienceStarted = false;
+
+  // Hàm bắt đầu trải nghiệm
+  function startExperience() {
+    if (experienceStarted) return;
+    experienceStarted = true;
+
+    // Ẩn màn hình mở đầu
+    const introScreen = document.getElementById("introScreen");
+    const mainContent = document.getElementById("mainContent");
+    
+    introScreen.classList.add("hidden");
+    
+    setTimeout(() => {
+      introScreen.style.display = "none";
+      mainContent.style.display = "block";
+      
+      // Bắt đầu nhạc
+      startMusic();
+      
+      // Bắt đầu hiệu ứng gõ chữ
+      startTypingEffect();
+      
+      // Bắt đầu tất cả hiệu ứng
+      startAllEffects();
+    }, 1000);
+  }
+
+  // Hàm bắt đầu nhạc
+  function startMusic() {
+    music.volume = 1;
+    music.muted = false;
+    music.play().then(() => {
+      playing = true;
+      soundWave.style.display = "flex";
+      console.log("Music started successfully!");
+    }).catch(e => {
+      console.log("Error playing music:", e);
+    });
+  }
+
+  // Hiệu ứng gõ chữ - responsive
+  const poemLines = [
+    "Mẹ Mai là nhất, chẳng ai",
+    "Nấu ăn ngon quá, khói bay ngất trời",
+    "Con ngoan vì sợ mẹ thôi",
+    "Nhưng yêu mẹ lắm, nói chơi thôi mà! 💕",
+    "",
+    "Thời gian có thể lấy đi tuổi xuân của mẹ, nhưng không thể làm phai mờ tình yêu mẹ dành cho chúng con. Chúc mẹ 20/10 thật nhiều sức khỏe, ít lo nghĩ, nhiều nụ cười (và ít la con thôi nha 😆).Con yêu mẹ nhiều lắm – dù đôi khi giả vờ \"không nghe\" lời mẹ! 💖",
+  ];
+  let currentLine = 0;
+  let currentChar = 0;
+  
+  function startTypingEffect() {
+    currentLine = 0;
+    currentChar = 0;
+    document.getElementById("typingText").innerHTML = "";
+    typingEffect();
+  }
+  
   function typingEffect() {
-    if (index < text.length) {
-      document.getElementById("typingText").textContent += text.charAt(index);
-      index++;
-      setTimeout(typingEffect, 80);
+    if (currentLine < poemLines.length) {
+      const currentLineText = poemLines[currentLine];
+      
+      // Nếu là dòng trống, chỉ thêm <br> và chuyển sang dòng tiếp theo
+      if (currentLineText === "") {
+        const currentContent = document.getElementById("typingText").innerHTML;
+        document.getElementById("typingText").innerHTML = currentContent + '<br>';
+        currentLine++;
+        currentChar = 0;
+        setTimeout(typingEffect, 800); // Tạm dừng lâu hơn cho dòng trống
+        return;
+      }
+      
+      if (currentChar < currentLineText.length) {
+        // Thêm ký tự tiếp theo
+        const currentContent = document.getElementById("typingText").innerHTML;
+        const lines = currentContent.split('<br>');
+        
+        if (lines.length <= currentLine) {
+          lines.push('');
+        }
+        
+        lines[currentLine] += currentLineText.charAt(currentChar);
+        document.getElementById("typingText").innerHTML = lines.join('<br>');
+        
+        currentChar++;
+        
+        // Điều chỉnh tốc độ typing cho mobile
+        const delay = window.innerWidth <= 480 ? 100 : 80;
+        setTimeout(typingEffect, delay);
+      } else {
+        // Chuyển sang dòng tiếp theo
+        currentLine++;
+        currentChar = 0;
+        
+        // Tạm dừng giữa các dòng
+        setTimeout(typingEffect, 500);
+      }
+    } else {
+      // Khi typing xong, tối ưu hiển thị cho mobile
+      const typingEl = document.getElementById("typingText");
+      if (window.innerWidth <= 768) {
+        typingEl.style.whiteSpace = "normal";
+        typingEl.style.borderRight = "none";
+        typingEl.style.animation = "none";
+        typingEl.style.width = "auto";
+        
+        // Thêm hiệu ứng fade-in cho text đã hoàn thành
+        typingEl.style.opacity = "0";
+        setTimeout(() => {
+          typingEl.style.transition = "opacity 0.5s ease-in";
+          typingEl.style.opacity = "1";
+        }, 100);
+      }
     }
   }
-  typingEffect();
 
-  // Hoa rơi ngẫu nhiên
-  const flowers = ['🌸', '🌺', '🌼', '💮', '🌷', '🌹'];
-  setInterval(() => {
-    const flower = document.createElement("div");
-    flower.className = "flower";
-    flower.textContent = flowers[Math.floor(Math.random() * flowers.length)];
-    flower.style.left = Math.random() * 100 + "vw";
-    flower.style.animationDuration = (4 + Math.random() * 3) + "s";
-    document.body.appendChild(flower);
-    setTimeout(() => flower.remove(), 7000);
-  }, 300);
+  // Hàm bắt đầu tất cả hiệu ứng
+  let effectsStarted = false;
+  let effectIntervals = [];
 
-  // Pháo hoa
-  setInterval(() => {
-    const firework = document.createElement("div");
-    firework.className = "firework";
-    firework.style.left = Math.random() * 100 + "vw";
-    firework.style.top = Math.random() * 50 + "vh";
-    firework.style.width = firework.style.height = Math.random() * 20 + 10 + "px";
-    document.body.appendChild(firework);
-    setTimeout(() => firework.remove(), 1000);
-  }, 800);
+  function startAllEffects() {
+    if (effectsStarted) return;
+    effectsStarted = true;
 
-  // Nhạc nền
+    // Hoa rơi ngẫu nhiên
+    const flowers = ['🌸', '🌺', '🌼', '💮', '🌷', '🌹'];
+    const flowerInterval = setInterval(() => {
+      const flower = document.createElement("div");
+      flower.className = "flower";
+      flower.textContent = flowers[Math.floor(Math.random() * flowers.length)];
+      flower.style.left = Math.random() * 100 + "vw";
+      flower.style.animationDuration = (4 + Math.random() * 3) + "s";
+      document.body.appendChild(flower);
+      setTimeout(() => flower.remove(), 7000);
+    }, 300);
+    effectIntervals.push(flowerInterval);
+
+    // Pháo hoa
+    const fireworkInterval = setInterval(() => {
+      const firework = document.createElement("div");
+      firework.className = "firework";
+      firework.style.left = Math.random() * 100 + "vw";
+      firework.style.top = Math.random() * 50 + "vh";
+      firework.style.width = firework.style.height = Math.random() * 20 + 10 + "px";
+      document.body.appendChild(firework);
+      setTimeout(() => firework.remove(), 1000);
+    }, 800);
+    effectIntervals.push(fireworkInterval);
+
+    // Trái tim bay lên
+    const hearts = ['💖', '💕', '💗', '💘', '💝', '💜', '❤️'];
+    const heartInterval = setInterval(() => {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = (3 + Math.random() * 2) + "s";
+      heart.style.fontSize = (15 + Math.random() * 10) + "px";
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 5000);
+    }, 500);
+    effectIntervals.push(heartInterval);
+
+    // Hiệu ứng lấp lánh nền
+    function createBackgroundSparkle() {
+      if (!effectsStarted) return;
+      const sparkle = document.createElement("div");
+      sparkle.className = "sparkle";
+      sparkle.style.left = Math.random() * 100 + "vw";
+      sparkle.style.top = Math.random() * 100 + "vh";
+      sparkle.style.animationDelay = Math.random() * 2 + "s";
+      document.getElementById("backgroundSparkles").appendChild(sparkle);
+      setTimeout(() => sparkle.remove(), 2000);
+    }
+
+    const sparkleInterval = setInterval(createBackgroundSparkle, 200);
+    effectIntervals.push(sparkleInterval);
+  }
+
+  // Nhạc nền với hiệu ứng âm thanh
   let playing = false;
   const music = document.getElementById("bgMusic");
+  const soundWave = document.getElementById("soundWave");
+  
   function toggleMusic() {
     if (!playing) {
-      music.play();
+      music.play().catch(e => {
+        console.log("Không thể phát nhạc:", e);
+        // Không hiện alert, chỉ log lỗi
+      });
       playing = true;
+      soundWave.style.display = "flex";
     } else {
       music.pause();
       playing = false;
+      soundWave.style.display = "none";
     }
   }
+
+
+
+  // Try when window gets focus
+  window.addEventListener('focus', () => {
+    if (!playing) {
+      setTimeout(forceAutoplay, 100);
+    }
+  });
+
+  // Try with pointer events
+  document.addEventListener('pointerdown', () => {
+    if (!playing) {
+      forceAutoplay();
+    }
+  }, { once: true });
+
+  // Auto-trigger on any animation frame
+  function tryAutoplayOnFrame() {
+    if (!playing) {
+      forceAutoplay();
+    } else {
+      return; // Stop trying once successful
+    }
+    requestAnimationFrame(() => {
+      setTimeout(tryAutoplayOnFrame, 2000); // Try every 2 seconds
+    });
+  }
+  
+  // Start the animation frame attempts
+  setTimeout(tryAutoplayOnFrame, 1000);
+
+  // Thêm hiệu ứng click tạo trái tim (chỉ sau khi bắt đầu)
+  document.addEventListener('click', (e) => {
+    // Không tạo hiệu ứng nếu chưa bắt đầu hoặc click vào nút start
+    if (!experienceStarted || e.target.classList.contains('start-button')) {
+      return;
+    }
+
+    const clickHeart = document.createElement("div");
+    clickHeart.textContent = "💖";
+    clickHeart.style.position = "absolute";
+    clickHeart.style.left = e.clientX + "px";
+    clickHeart.style.top = e.clientY + "px";
+    clickHeart.style.fontSize = "20px";
+    clickHeart.style.color = "#ff69b4";
+    clickHeart.style.pointerEvents = "none";
+    clickHeart.style.animation = "heartFloat 2s linear forwards";
+    document.body.appendChild(clickHeart);
+    setTimeout(() => clickHeart.remove(), 2000);
+  });
 </script>
 
 </body>
