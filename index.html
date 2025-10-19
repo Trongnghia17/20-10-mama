@@ -36,11 +36,10 @@
   .typing {
     font-size: 2em;
     border-right: 3px solid white;
-    white-space: nowrap;
-    overflow: hidden;
-    width: 0;
-    animation: typing 6s steps(40) 1s forwards, blink 0.7s infinite;
+    animation: blink 0.7s infinite;
     max-width: 90vw;
+    white-space: pre-wrap;
+    line-height: 1.4;
   }
 
   /* Responsive cho tablet */
@@ -65,8 +64,6 @@
     .typing {
       font-size: 1.2em;
       line-height: 1.6;
-      white-space: normal;
-      word-wrap: break-word;
       text-align: center;
       padding: 0 10px;
     }
@@ -90,14 +87,10 @@
     .typing {
       font-size: 18px;
       line-height: 1.8;
-      white-space: normal;
-      word-wrap: break-word;
       text-align: center;
       padding: 0 15px;
       border-right: none;
       animation: none;
-      width: auto;
-      max-width: 100%;
     }
     
     .message {
@@ -570,10 +563,10 @@
     if (currentLine < poemLines.length) {
       const currentLineText = poemLines[currentLine];
       
-      // Nếu là dòng trống, chỉ thêm <br> và chuyển sang dòng tiếp theo
+      // Nếu là dòng trống, chỉ thêm xuống dòng và chuyển sang dòng tiếp theo
       if (currentLineText === "") {
-        const currentContent = document.getElementById("typingText").innerHTML;
-        document.getElementById("typingText").innerHTML = currentContent + '<br>';
+        const typingEl = document.getElementById("typingText");
+        typingEl.innerHTML += '\n\n';
         currentLine++;
         currentChar = 0;
         setTimeout(typingEffect, 800); // Tạm dừng lâu hơn cho dòng trống
@@ -582,20 +575,18 @@
       
       if (currentChar < currentLineText.length) {
         // Thêm ký tự tiếp theo
-        const currentContent = document.getElementById("typingText").innerHTML;
-        const lines = currentContent.split('<br>');
+        const typingEl = document.getElementById("typingText");
         
-        if (lines.length <= currentLine) {
-          lines.push('');
+        // Nếu là ký tự đầu tiên của dòng mới (và không phải dòng đầu tiên)
+        if (currentChar === 0 && currentLine > 0) {
+          typingEl.innerHTML += '\n';
         }
         
-        lines[currentLine] += currentLineText.charAt(currentChar);
-        document.getElementById("typingText").innerHTML = lines.join('<br>');
-        
+        typingEl.innerHTML += currentLineText.charAt(currentChar);
         currentChar++;
         
-        // Điều chỉnh tốc độ typing cho mobile
-        const delay = window.innerWidth <= 480 ? 100 : 80;
+        // Điều chỉnh tốc độ typing
+        const delay = window.innerWidth <= 480 ? 120 : 100;
         setTimeout(typingEffect, delay);
       } else {
         // Chuyển sang dòng tiếp theo
@@ -603,23 +594,14 @@
         currentChar = 0;
         
         // Tạm dừng giữa các dòng
-        setTimeout(typingEffect, 500);
+        setTimeout(typingEffect, 600);
       }
     } else {
       // Khi typing xong, tối ưu hiển thị cho mobile
       const typingEl = document.getElementById("typingText");
       if (window.innerWidth <= 768) {
-        typingEl.style.whiteSpace = "normal";
         typingEl.style.borderRight = "none";
         typingEl.style.animation = "none";
-        typingEl.style.width = "auto";
-        
-        // Thêm hiệu ứng fade-in cho text đã hoàn thành
-        typingEl.style.opacity = "0";
-        setTimeout(() => {
-          typingEl.style.transition = "opacity 0.5s ease-in";
-          typingEl.style.opacity = "1";
-        }, 100);
       }
     }
   }
